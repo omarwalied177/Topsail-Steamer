@@ -105,7 +105,13 @@ export function InvoiceOperations({ initialInvoices, initialItems, initialVendor
   }
   useEffect(() => { void loadSourceUploads(); }, []);
 
+  const [reviewVendor, setReviewVendor] = useState("all");
+  const [reviewReason, setReviewReason] = useState("all");
   const reviewRows = useMemo(() => invoices.filter(r => r.match_status === "no_match" || r.match_status === "needs_review"), [invoices]);
+  const reasonOf = (r: Invoice) => { const n = (r.notes || "").toLowerCase(); return n.includes("invoice date review") || n.includes("date inferred") ? "Date" : n.includes("pricing unit is") ? "Unit conversion" : n.includes("sum of line totals") || n.includes("extraction check") ? "Total mismatch" : n.includes("not confidently") || n.includes("confidence was below") || r.match_status === "no_match" ? "Vendor / item match" : "Other"; };
+  const reviewVendors = useMemo(() => Array.from(new Set(reviewRows.map(r => r.vendor || "Unknown"))).sort(), [reviewRows]);
+  const reviewReasons = useMemo(() => Array.from(new Set(reviewRows.map(reasonOf))).sort(), [reviewRows]);
+  const shownReview = useMemo(() => reviewRows.filter(r => (reviewVendor === "all" || (r.vendor || "Unknown") === reviewVendor) && (reviewReason === "all" || reasonOf(r) === reviewReason)).sort((a, b) => (a.vendor || "").localeCompare(b.vendor || "") || reasonOf(a).localeCompare(reasonOf(b)) || (a.invoice_number || "").localeCompare(b.invoice_number || "")), [reviewRows, reviewVendor, reviewReason]);
   const months = useMemo(() => Array.from(new Set(invoices.map(r => monthKey(r.invoice_date)).filter(Boolean))).sort(), [invoices]);
   const itemOptions = useMemo(() => Array.from(new Set(invoices.map(r => r.item).filter((v): v is string => Boolean(v)))).sort(), [invoices]);
   const filtered = useMemo(() => invoices.filter(r => {
@@ -235,7 +241,8 @@ export function InvoiceOperations({ initialInvoices, initialItems, initialVendor
             <div className="upload-row-actions"><a className="secondary-button" href={`/api/invoices/uploads/${encodeURIComponent(upload.id)}/source`} target="_blank" rel="noreferrer">Open file</a><button className="secondary-button danger-outline" disabled={busyId === upload.id} onClick={() => void deleteUpload(upload)}>{busyId === upload.id ? "Deleting…" : "Delete"}</button></div>
           </div>)}
         </section>
-        {!reviewRows.length ? <div className="empty-review"><div>✓</div><h4>Review queue is clear</h4><p>Every logged invoice line has a confident item and conversion match.</p></div> : reviewRows.map(r => { const href = sourceHref(r); const isPreviewOpen = previewInvoiceId === r.id; const linkedUpload = sourceUploads.find(u => u.invoice_number && r.invoice_number && u.invoice_number === r.invoice_number); const reviewHref = r.source_storage_path
+        <div className="invoice-filter-panel"><div><label>Vendor</label><select className="invoice-select" value={reviewVendor} onChange={e => setReviewVendor(e.target.value)}><option value="all">All vendors</option>{reviewVendors.map(v => <option key={v} value={v}>{v} ({reviewRows.filter(r => (r.vendor || "Unknown") === v).length})</option>)}</select></div><div><label>Reason</label><select className="invoice-select" value={reviewReason} onChange={e => setReviewReason(e.target.value)}><option value="all">All reasons</option>{reviewReasons.map(v => <option key={v} value={v}>{v} ({reviewRows.filter(r => reasonOf(r) === v).length})</option>)}</select></div>{(reviewVendor !== "all" || reviewReason !== "all") && <button className="clear-filter" onClick={() => { setReviewVendor("all"); setReviewReason("all"); }}>Clear</button>}<div><label>Showing</label><strong>{shownReview.length} of {reviewRows.length}</strong></div></div>
+        {!reviewRows.length ? <div className="empty-review"><div>✓</div><h4>Review queue is clear</h4><p>Every logged invoice line has a confident item and conversion match.</p></div> : !shownReview.length ? <div className="empty-review"><h4>No lines match these filters</h4></div> : shownReview.map(r => { const href = sourceHref(r); const isPreviewOpen = previewInvoiceId === r.id; const linkedUpload = sourceUploads.find(u => u.invoice_number && r.invoice_number && u.invoice_number === r.invoice_number); const reviewHref = r.source_storage_path
             ? `/api/invoices/${encodeURIComponent(r.id)}/source`
             : linkedUpload
               ? `/api/invoices/uploads/${encodeURIComponent(linkedUpload.id)}/source`
