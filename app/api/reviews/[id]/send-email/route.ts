@@ -58,7 +58,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
     const upstream = await fetch(webhook, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-topsail-secret": process.env.N8N_WEBHOOK_SHARED_SECRET || "" },
       body: JSON.stringify({
         action: "send_bentobox_email",
         reviewId: review.id,

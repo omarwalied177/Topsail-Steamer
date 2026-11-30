@@ -32,7 +32,7 @@ export async function POST(request: Request) {
     if (generateDraft && webhook) {
       const upstream = await fetch(webhook, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-topsail-secret": process.env.N8N_WEBHOOK_SHARED_SECRET || "" },
         body: JSON.stringify({ reviewId: review.id, platform: "bentobox", review_id: review.review_id, review_text: review.review_text, reviewer_name: review.reviewer_name, rating: review.rating, review_posted_at: review.review_posted_at }),
       });
       if (!upstream.ok) throw new Error(`n8n manual review webhook returned ${upstream.status}.`);

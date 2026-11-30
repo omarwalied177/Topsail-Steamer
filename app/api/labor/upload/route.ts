@@ -33,6 +33,7 @@ export async function POST(req: Request) {
 
     const response = await fetch(webhookUrl, {
       method: "POST",
+      headers: { "x-topsail-secret": process.env.N8N_WEBHOOK_SHARED_SECRET || "" },
       body: outgoing,
       cache: "no-store",
     });
