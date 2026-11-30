@@ -23,7 +23,7 @@ export async function POST(request: Request) {
 
     const n8nResponse = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-topsail-secret": process.env.N8N_WEBHOOK_SHARED_SECRET || "" },
       body: JSON.stringify({ year, month: monthNumber, item_name, category, ending_qty, requested_from: "topsail-dashboard" }),
       cache: "no-store",
     });
