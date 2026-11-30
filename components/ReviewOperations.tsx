@@ -383,7 +383,6 @@ function ReviewCard({ review, busy, onUpdate, onSendEmail, onDelete }: { review:
             <button className="danger-button" disabled={busy} onClick={() => onDelete(review)}>Delete</button>
             {!review.email_sent_at && review.status !== "posted" && review.platform === "google" && <button className="primary-button" disabled={busy || !draft.trim() || blockedByKitchen} onClick={() => onUpdate(review.id, { draft_reply: draft, action: "approve" })}>Approve & post</button>}
             {!review.email_sent_at && review.platform === "bentobox" && draft.trim() && <button className="secondary-button" disabled={busy} onClick={copyReply}>{copied ? "Copied" : "Copy reply"}</button>}
-            {!review.email_sent_at && review.status !== "posted" && review.platform === "bentobox" && <button className="primary-button" disabled={busy || !draft.trim() || !review.reviewer_email || blockedByKitchen} onClick={() => onSendEmail(review, draft)}>Send email</button>}
           </div>
         </div>
       </div>
