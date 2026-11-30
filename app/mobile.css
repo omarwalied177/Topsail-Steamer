@@ -96,3 +96,10 @@
   .dashboard-main .review-toolbar .search-input { flex: 1 1 100%; width: 100%; min-width: 0; height: 46px; padding: 0 14px; font-size: 16px; }
   .dashboard-main .review-toolbar .secondary-button, .dashboard-main .review-toolbar .primary-button { flex: 1 1 100%; min-height: 46px; }
 }
+
+/* Phone design pass 2: tap targets and clipped text */
+@media (max-width: 820px) {
+  .dashboard-main a.cardlink, .dashboard-main .actions a, .dashboard-main a.invoice-source-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
+  .dashboard-main .bar-row .lab { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; overflow-wrap: anywhere; }
+  .dashboard-main .cell-truncate { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; max-width: none !important; overflow-wrap: anywhere; }
+}
