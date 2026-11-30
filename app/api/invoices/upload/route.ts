@@ -69,7 +69,7 @@ export async function POST(request: Request) {
   form.append("source_storage_path", storagePath);
   form.append("source_storage_bucket", bucket);
   form.append("source_upload_id", uploadRecordId);
-  const response = await fetch(webhook, { method: "POST", body: form });
+  const response = await fetch(webhook, { method: "POST", headers: { "x-topsail-secret": process.env.N8N_WEBHOOK_SHARED_SECRET || "" }, body: form });
   if (!response.ok) {
     await supabaseFetch(`invoice_source_uploads?id=eq.${encodeURIComponent(uploadRecordId)}`, { method: "PATCH", body: JSON.stringify({ status: "webhook_error", error_message: `n8n webhook returned ${response.status}` }) });
     return NextResponse.json({ error: `n8n webhook returned ${response.status}. The source file is stored and visible in Review Queue.`, upload_id: uploadRecordId }, { status: 502 });
