@@ -20,6 +20,8 @@ function feedbackTone(review: any): "positive" | "mixed" | "negative" {
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  // BentoBox replies are copy and paste only. Emailing diners is turned off.
+  return NextResponse.json({ error: "Emailing diners is turned off. Copy the reply and paste it into BentoBox." }, { status: 410 });
 
   const { id } = await params;
 
