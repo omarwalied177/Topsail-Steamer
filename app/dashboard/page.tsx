@@ -163,7 +163,7 @@ export default async function DashboardHome() {
         <div className="kpi">
           <div className="kpi-top"><span className="kpi-label">Food cost %</span><span className={`tag ${latestFood ? "actual" : "sample"}`}>{latestFood ? monthLabel(latestFood.month) : "Waiting"}</span></div>
           <div className="kpi-value">{pct(latestFood?.foodPct)}</div>
-          <div className="kpi-sub"><span className={`dot ${foodState}`}></span>{latestFood ? `Goal ${pct(foodGoal, 0)}` : foodMonthOpen ? `${monthLabel(foodMonthOpen.month)} needs ending inventory to close` : "No food cost month loaded"}</div>
+          <div className="kpi-sub"><span className={`dot ${foodState}`}></span>{latestFood ? `Goal ${pct(foodGoal, 0)} · 5000 Food Cost only` : foodMonthOpen ? `${monthLabel(foodMonthOpen.month)} needs ending inventory to close` : "No food cost month loaded"}</div>
         </div>
       </div>
 
@@ -206,11 +206,11 @@ export default async function DashboardHome() {
             <span className={`ts-status-pill ${foodState}`}>● {latestFood ? (latestFood.foodPct! <= (foodGoal ?? 33) ? "Under goal" : "Over goal") : "Needs inventory"}</span>
           </div>
           <div className="card-body">
-            <div className="stat-block"><span className="v">{pct(latestFood?.foodPct)}</span><span className="l">{latestFood ? `${monthLabel(latestFood.month)} food cost` : "Food cost %"}</span></div>
+            <div className="stat-block"><span className="v">{pct(latestFood?.foodPct)}</span><span className="l">{latestFood ? `${monthLabel(latestFood.month)} food cost (5000 only)` : "Food cost %"}</span></div>
             <div className="stat-block"><span className="v">{foodGoal !== null ? pct(foodGoal, 0) : "—"}</span><span className="l">Goal</span></div>
             {!latestFood && <div className="ts-empty">{foodMonthOpen ? `${monthLabel(foodMonthOpen.month)} is waiting for the ending inventory count.` : "No month loaded."}</div>}
           </div>
-          <div className="card-foot">Live from <span className="mono">food_cost_summary</span>. A month closes when ending inventory is entered.</div>
+          <div className="card-foot">Live from <span className="mono">food_cost_summary</span>. Food cost % is the 5000 Food Cost tab only; 5020 Prepared Foods is not included. A month closes when ending inventory is entered.</div>
         </div>
 
         <div className="ts-card">
