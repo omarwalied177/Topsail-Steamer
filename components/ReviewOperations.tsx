@@ -278,7 +278,7 @@ export function ReviewOperations({ initialReviews, initialContext }: { initialRe
   return <div className="review-operations">
     <div className="review-hero card">
       <div className="review-hero-copy">
-        <h2>{stats.pending} {stats.pending === 1 ? "item" : "items"} need attention</h2><p></p>
+        <h2>{stats.pending} {stats.pending === 1 ? "item needs" : "items need"} attention</h2><p></p>
       </div>
       <div className="health-points">
         <span>{stats.google} Google</span>
