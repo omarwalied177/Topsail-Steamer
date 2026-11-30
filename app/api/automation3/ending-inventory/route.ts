@@ -10,7 +10,7 @@ async function callN8n(payload: Record<string, unknown>) {
 
   const response = await fetch(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "x-topsail-secret": process.env.N8N_WEBHOOK_SHARED_SECRET || "" },
     body: JSON.stringify(payload),
     cache: "no-store",
   });
