@@ -65,3 +65,9 @@
 @media (max-width: 380px) {
   .invoice-stat-grid, .stats-grid, .inventory-kpis, .labor-kpis { grid-template-columns: 1fr !important; }
 }
+
+@media (max-width: 820px) {
+  .dashboard-main table td[data-label="Invoice #"] { display: flex; flex-direction: column; align-items: flex-end; text-align: right; overflow-wrap: anywhere; word-break: break-word; }
+  .dashboard-main table td[data-label="Invoice #"]::before { align-self: flex-start; flex: 0 0 auto; }
+  .dashboard-main table td[data-label="Invoice #"] small { display: block; max-width: 100%; }
+}
